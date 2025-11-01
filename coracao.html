@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coração LOVE 💖</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script>
+    // Cena, câmera e renderizador
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({antialias: true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Cria partículas no formato de coração
+    const particles = new THREE.Group();
+    for (let t = 0; t < Math.PI * 2; t += 0.1) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+      for (let i = 0; i < 10; i++) {
+        const material = new THREE.MeshBasicMaterial({color: new THREE.Color(Math.random(), Math.random(), Math.random())});
+        const geometry = new THREE.SphereGeometry(0.2, 8, 8);
+        const sphere = new THREE.Mesh(geometry, material);
+        sphere.position.set(x + (Math.random()-0.5)*2, y + (Math.random()-0.5)*2, (Math.random()-0.5)*4);
+        particles.add(sphere);
+      }
+    }
+    scene.add(particles);
+
+    camera.position.z = 40;
+
+    // Animação
+    function animate() {
+      requestAnimationFrame(animate);
+      particles.rotation.y += 0.01;
+      particles.rotation.x += 0.002;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Ajusta tela ao redimensionar
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
